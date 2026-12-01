@@ -1,4 +1,4 @@
-// Edit this array to change the projects shown in the "projects" window.
+// Add video: "videos/my-project-demo.mp4" (or .webm) to a project to show its video demo.
 const projects = [
   {
     title: "Breast Mass Classification Machine Learning Model",
@@ -13,13 +13,16 @@ const projects = [
     role: "Developer · Usability Testing Lead · Liason",
     summary: "Say what your part was. Reviewers want to know what you personally did and decided.",
     stack: ["React", "API", "LLM", "Node.JS", "MongoDB"],
+    video: "videos/FinalHandoffDemo.mp4",
     repo: "https://github.com/sahana1226/project-two",
   },
   {
     title: "My Singing Bowl",
-    role: "Solo Project · DiamondHacks2023 *Best in Innovation Award*",
+    role: "Solo Project · \u{1F3C6} Best in Innovation Award - DiamondHacks2023",
     summary: "Say what your part was. Reviewers want to know what you personally did and decided.",
     stack: ["TypeScript", "React", "Node.js"],
+    demo: "https://studio.code.org/projects/applab/FjWdCXvcYnwv4-vq9e_sedptQWUf54vLZ-ybvfM0txA",
+    embed: "https://studio.code.org/projects/applab/FjWdCXvcYnwv4-vq9e_sedptQWUf54vLZ-ybvfM0txA/embed",
     repo: "https://github.com/sahana1226/project-two",
   },
   {
@@ -31,120 +34,121 @@ const projects = [
   },
 ];
 
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const wins = $$(".window");
-const desktop = $("#desktop");
-const isMobile = () => matchMedia("(max-width: 700px)").matches;
-let z = 10;
-let cascade = 0;
+const $ = (selector, root = document) => root.querySelector(selector);
 
-// Build elements with textContent so text is never parsed as HTML.
 function el(tag, props = {}, children = []) {
   const node = Object.assign(document.createElement(tag), props);
-  children.forEach((c) => node.append(c));
+  children.forEach((child) => node.append(child));
   return node;
 }
 
-// Projects
-const list = $("#project-list");
-projects.forEach((p) => {
+const demoDialog = $("#demo-dialog");
+const demoFrame = $("#demo-frame");
+const demoVideo = $("#demo-video");
+const demoFrameWrap = $(".demo-frame-wrap");
+const demoTitle = $("#demo-title");
+const demoNote = $("#demo-note");
+const demoExternal = $("#demo-external");
+const projectList = $("#project-list");
+
+function openDemo(project, type) {
+  const isVideo = type === "video";
+  demoTitle.textContent = project.title;
+  demoFrame.title = `${project.title} demo`;
+  demoFrame.hidden = isVideo;
+  demoVideo.hidden = !isVideo;
+  demoFrameWrap.classList.toggle("video-mode", isVideo);
+  demoNote.textContent = isVideo
+    ? "If the video doesn't load, open it in a new tab."
+    : "If embedding is blocked, open the demo in a new tab.";
+
+  if (isVideo) {
+    demoFrame.src = "about:blank";
+    demoVideo.src = project.video;
+    demoVideo.load();
+    demoExternal.href = project.video;
+    demoExternal.textContent = "Open video ↗";
+  } else {
+    demoVideo.pause();
+    demoVideo.removeAttribute("src");
+    demoVideo.load();
+    demoFrame.src = project.embed || project.demo;
+    demoExternal.href = project.demo;
+    demoExternal.textContent = "Open demo ↗";
+  }
+
+  demoDialog.showModal();
+  demoDialog.scrollTop = 0;
+  if (isVideo) {
+    demoVideo.play().catch((error) => {
+      if (error.name !== "AbortError" && !demoVideo.error) {
+        demoNote.textContent = "Could not start playback. Use the video controls to try again.";
+      }
+    });
+  }
+}
+
+projects.forEach((project) => {
   const links = [];
-  if (p.demo) links.push(el("a", { href: p.demo, textContent: "Live demo" }));
-  if (p.repo) links.push(el("a", { href: p.repo, textContent: "Source code" }));
-  list.append(
+  if (project.demo || project.video) {
+    const button = el("button", {
+      className: "demo-button",
+      type: "button",
+      textContent: "View demo",
+    });
+    button.setAttribute("aria-label", `View ${project.title} demo`);
+    button.addEventListener("click", () => openDemo(project, project.demo ? "embed" : "video"));
+    links.push(button);
+  }
+  if (project.demo && project.video) {
+    const button = el("button", {
+      className: "demo-button",
+      type: "button",
+      textContent: "Watch video",
+    });
+    button.setAttribute("aria-label", `Watch ${project.title} video demo`);
+    button.addEventListener("click", () => openDemo(project, "video"));
+    links.push(button);
+  }
+  if (project.repo) {
+    links.push(el("a", { href: project.repo, textContent: "Source code" }));
+  }
+
+  projectList.append(
     el("article", { className: "project" }, [
-      el("h3", { textContent: p.title }),
-      el("p", { className: "role", textContent: p.role }),
-      el("p", { textContent: p.summary }),
-      el("ul", { className: "tags" }, p.stack.map((s) => el("li", { textContent: s }))),
+      el("h3", { textContent: project.title }),
+      el("p", { className: "role", textContent: project.role }),
+      el("p", { textContent: project.summary }),
+      el("ul", { className: "tags" }, project.stack.map((skill) => el("li", { textContent: skill }))),
       el("div", { className: "project-links" }, links),
     ])
   );
 });
 
-// Window management
-function renderTasks() {
-  $("#tasks").replaceChildren(
-    ...wins
-      .filter((w) => !w.hidden)
-      .map((w) => {
-        const b = el("button", {
-          className: "task" + (w.classList.contains("active") ? " on" : ""),
-          textContent: w.dataset.label,
-        });
-        b.onclick = () => focusWin(w);
-        return b;
-      })
-  );
-}
-
-function focusWin(w) {
-  w.style.zIndex = ++z;
-  wins.forEach((x) => x.classList.toggle("active", x === w));
-  renderTasks();
-}
-
-function openWin(id) {
-  const w = $("#win-" + id);
-  if (w.hidden) {
-    w.hidden = false;
-    if (!w.style.left && !isMobile()) {
-      const maxLeft = Math.max(8, desktop.clientWidth - w.offsetWidth - 8);
-      w.style.left = Math.min(150 + cascade * 30, maxLeft) + "px";
-      w.style.top = 30 + cascade * 30 + "px";
-      cascade = (cascade + 1) % 5;
-    }
+demoFrame.addEventListener("load", () => {
+  if (demoDialog.open) demoDialog.scrollTop = 0;
+});
+demoVideo.addEventListener("error", () => {
+  if (!demoVideo.hidden) {
+    demoNote.textContent = window.location.protocol === "file:"
+      ? "This file:// preview cannot load the video. Open the site with VS Code Live Server or another local web server."
+      : "The video could not be loaded. Check that the MP4 file is available.";
   }
-  focusWin(w);
-}
-
-function closeWin(w) {
-  w.hidden = true;
-  w.classList.remove("active");
-  renderTasks();
-}
-
-$$("[data-open]").forEach((b) => b.addEventListener("click", () => openWin(b.dataset.open)));
-$("#start").addEventListener("click", () => openWin("about"));
-
-wins.forEach((w) => {
-  const bar = $(".titlebar", w);
-  $(".close", w).addEventListener("click", () => closeWin(w));
-  w.addEventListener("pointerdown", () => focusWin(w));
-
-  // Drag by the title bar (desktop only)
-  bar.addEventListener("pointerdown", (e) => {
-    if (isMobile() || e.target.closest(".close")) return;
-    const r = w.getBoundingClientRect();
-    const d = desktop.getBoundingClientRect();
-    const dx = e.clientX - r.left;
-    const dy = e.clientY - r.top;
-    bar.setPointerCapture(e.pointerId);
-    const move = (ev) => {
-      w.style.left = Math.max(0, Math.min(ev.clientX - dx - d.left, d.width - w.offsetWidth)) + "px";
-      w.style.top = Math.max(0, Math.min(ev.clientY - dy - d.top, d.height - 40)) + "px";
-    };
-    const up = () => {
-      bar.removeEventListener("pointermove", move);
-      bar.removeEventListener("pointerup", up);
-    };
-    bar.addEventListener("pointermove", move);
-    bar.addEventListener("pointerup", up);
-  });
 });
-
-// Esc closes the active window
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
-  const active = wins.find((w) => !w.hidden && w.classList.contains("active"));
-  if (active) closeWin(active);
+$("#close-demo").addEventListener("click", () => demoDialog.close());
+demoDialog.addEventListener("click", (event) => {
+  if (event.target === demoDialog) demoDialog.close();
 });
-
-// Clock
-const clock = $("#clock");
-const tick = () => (clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
-tick();
-setInterval(tick, 30000);
-
-openWin("about");
+demoDialog.addEventListener("close", () => {
+  demoFrame.src = "about:blank";
+  demoFrame.hidden = false;
+  demoVideo.pause();
+  demoVideo.removeAttribute("src");
+  demoVideo.load();
+  demoVideo.hidden = true;
+  demoFrameWrap.classList.remove("video-mode");
+  demoExternal.href = "#";
+  demoExternal.textContent = "Open demo ↗";
+  demoNote.textContent = "If embedding is blocked, open the demo in a new tab.";
+});
+$("#year").textContent = new Date().getFullYear();
