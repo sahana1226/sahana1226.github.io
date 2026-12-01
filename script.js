@@ -1,12 +1,26 @@
 // Edit this array to change the projects shown in the "projects" window.
 const projects = [
   {
-    title: "Project one",
+    title: "Breast Mass Classification Machine Learning Model",
     role: "Solo project · 2026",
     summary: "One or two sentences: what problem it solves and what you built. Mention a result if you have one.",
-    stack: ["Python", "Flask", "PostgreSQL"],
+    stack: ["Python", "Tensorflow", "Keras", "Neural Networks"],
     demo: "https://sahana1226.github.io/project-one",
     repo: "https://github.com/sahana1226/project-one",
+  },
+  {
+    title: "Medingo: AI-powered Diagnostic Reasoning Game for Medical Students",
+    role: "Developer · Usability Testing Lead · Liason",
+    summary: "Say what your part was. Reviewers want to know what you personally did and decided.",
+    stack: ["React", "API", "LLM", "Node.JS", "MongoDB"],
+    repo: "https://github.com/sahana1226/project-two",
+  },
+  {
+    title: "My Singing Bowl",
+    role: "Solo Project · DiamondHacks2023 *Best in Innovation Award*",
+    summary: "Say what your part was. Reviewers want to know what you personally did and decided.",
+    stack: ["TypeScript", "React", "Node.js"],
+    repo: "https://github.com/sahana1226/project-two",
   },
   {
     title: "Project two",
