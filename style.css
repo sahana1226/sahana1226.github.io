@@ -153,6 +153,13 @@ main,
   font: 700 1.15rem/1.35 var(--sans);
 }
 
+.project .project-date {
+  display: block;
+  margin: 0 0 .25rem;
+  color: var(--muted);
+  font: 700 .8rem var(--mono);
+}
+
 .project .role {
   margin: 0 0 .65rem;
   color: var(--muted);

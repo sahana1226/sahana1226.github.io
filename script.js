@@ -1,22 +1,22 @@
 // Add video: "videos/my-project-demo.mp4" (or .webm) to a project to show its video demo.
 const projects = [
   {
-    title: "Breast Mass Classification Machine Learning Model",
-    role: "Solo project · 2026",
-    summary: "One or two sentences: what problem it solves and what you built. Mention a result if you have one.",
-    stack: ["Python", "Tensorflow", "Keras", "Neural Networks"],
-    demo: "https://github.com/sahana1226/breast-mass-classifier/blob/main/project4RamamurthyS.ipynb",
-    embed: "https://notebooks.githubusercontent.com/view/ipynb?browser=electron&bypass_fastly=true&color_mode=auto&commit=49a214cb91a548c943eb347699d7fd2afdb04122&device=unknown_device&docs_host=https%3A%2F%2Fdocs.github.com&enc_url=68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f736168616e61313232362f6272656173742d6d6173732d636c61737369666965722f343961323134636239316135343863393433656233343736393964376664326166646230343132322f70726f6a6563743452616d616d7572746879532e6970796e62&logged_in=false&nwo=sahana1226%2Fbreast-mass-classifier&path=project4RamamurthyS.ipynb&platform=windows&repository_id=1479951887&repository_type=Repository&version=43#438624e4-b52c-4659-b237-df1cacb9a103",
-    demoKind: "notebook",
-    repo: "https://github.com/sahana1226/breast-mass-classifier",
-  },
-  {
     title: "Medingo: AI-powered Diagnostic Reasoning Game for Medical Students",
-    role: "Developer · Usability Testing Lead · Liason",
+    role: "Developer · Usability Testing Lead · Liaison",
     summary: "Say what your part was. Reviewers want to know what you personally did and decided.",
     stack: ["React", "API", "LLM", "Node.JS", "MongoDB"],
     video: "videos/FinalHandoffDemo.mp4",
-    repo: "https://github.com/sahana1226/project-two",
+    date: "2025",
+  },
+  {
+    title: "Breast Mass Classification Machine Learning Model",
+    role: "Solo project",
+    summary: "One or two sentences: what problem it solves and what you built. Mention a result if you have one.",
+    stack: ["Python", "TensorFlow", "Keras", "Neural Networks"],
+    demo: "https://github.com/sahana1226/breast-mass-classifier/blob/main/project4RamamurthyS.ipynb",
+    embed: "https://notebooks.githubusercontent.com/view/ipynb?browser=electron&bypass_fastly=true&color_mode=auto&commit=49a214cb91a548c943eb347699d7fd2afdb04122&device=unknown_device&docs_host=https%3A%2F%2Fdocs.github.com&enc_url=68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f736168616e61313232362f6272656173742d6d6173732d636c61737369666965722f343961323134636239316135343863393433656233343736393964376664326166646230343132322f70726f6a6563743452616d616d7572746879532e6970796e62&logged_in=false&nwo=sahana1226%2Fbreast-mass-classifier&path=project4RamamurthyS.ipynb&platform=windows&repository_id=1479951887&repository_type=Repository&version=43#438624e4-b52c-4659-b237-df1cacb9a103",
+    demoKind: "notebook",
+    date: "2023",
   },
   {
     title: "My Singing Bowl",
@@ -25,14 +25,8 @@ const projects = [
     stack: ["TypeScript", "React", "Node.js"],
     demo: "https://studio.code.org/projects/applab/FjWdCXvcYnwv4-vq9e_sedptQWUf54vLZ-ybvfM0txA",
     embed: "https://studio.code.org/projects/applab/FjWdCXvcYnwv4-vq9e_sedptQWUf54vLZ-ybvfM0txA/embed",
-    repo: "https://github.com/sahana1226/project-two",
-  },
-  {
-    title: "Project two",
-    role: "Team of 4 · Course project",
-    summary: "Say what your part was. Reviewers want to know what you personally did and decided.",
-    stack: ["TypeScript", "React", "Node.js"],
-    repo: "https://github.com/sahana1226/project-two",
+    date: "2023",
+    demoButtonText: "Play demo",
   },
 ];
 
@@ -95,12 +89,13 @@ function openDemo(project, type) {
 projects.forEach((project) => {
   const links = [];
   if (project.demo || project.video) {
+    const buttonText = project.demoButtonText || `View ${project.demoKind || "demo"}`;
     const button = el("button", {
       className: "demo-button",
       type: "button",
-      textContent: `View ${project.demoKind || "demo"}`,
+      textContent: buttonText,
     });
-    button.setAttribute("aria-label", `View ${project.title} ${project.demoKind || "demo"}`);
+    button.setAttribute("aria-label", `${buttonText} for ${project.title}`);
     button.addEventListener("click", () => openDemo(project, project.demo ? "embed" : "video"));
     links.push(button);
   }
@@ -121,6 +116,7 @@ projects.forEach((project) => {
   projectList.append(
     el("article", { className: "project" }, [
       el("h3", { textContent: project.title }),
+      el("time", { className: "project-date", dateTime: project.date, textContent: project.date }),
       el("p", { className: "role", textContent: project.role }),
       el("p", { textContent: project.summary }),
       el("ul", { className: "tags" }, project.stack.map((skill) => el("li", { textContent: skill }))),
