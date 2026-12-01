@@ -5,8 +5,10 @@ const projects = [
     role: "Solo project · 2026",
     summary: "One or two sentences: what problem it solves and what you built. Mention a result if you have one.",
     stack: ["Python", "Tensorflow", "Keras", "Neural Networks"],
-    demo: "https://sahana1226.github.io/project-one",
-    repo: "https://github.com/sahana1226/project-one",
+    demo: "https://github.com/sahana1226/breast-mass-classifier/blob/main/project4RamamurthyS.ipynb",
+    embed: "https://notebooks.githubusercontent.com/view/ipynb?browser=electron&bypass_fastly=true&color_mode=auto&commit=49a214cb91a548c943eb347699d7fd2afdb04122&device=unknown_device&docs_host=https%3A%2F%2Fdocs.github.com&enc_url=68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f736168616e61313232362f6272656173742d6d6173732d636c61737369666965722f343961323134636239316135343863393433656233343736393964376664326166646230343132322f70726f6a6563743452616d616d7572746879532e6970796e62&logged_in=false&nwo=sahana1226%2Fbreast-mass-classifier&path=project4RamamurthyS.ipynb&platform=windows&repository_id=1479951887&repository_type=Repository&version=43#438624e4-b52c-4659-b237-df1cacb9a103",
+    demoKind: "notebook",
+    repo: "https://github.com/sahana1226/breast-mass-classifier",
   },
   {
     title: "Medingo: AI-powered Diagnostic Reasoning Game for Medical Students",
@@ -53,14 +55,16 @@ const projectList = $("#project-list");
 
 function openDemo(project, type) {
   const isVideo = type === "video";
+  const demoKind = project.demoKind || "demo";
   demoTitle.textContent = project.title;
-  demoFrame.title = `${project.title} demo`;
+  demoFrame.title = `${project.title} ${demoKind}`;
   demoFrame.hidden = isVideo;
   demoVideo.hidden = !isVideo;
   demoFrameWrap.classList.toggle("video-mode", isVideo);
+  demoFrameWrap.classList.toggle("notebook-mode", !isVideo && demoKind === "notebook");
   demoNote.textContent = isVideo
     ? "If the video doesn't load, open it in a new tab."
-    : "If embedding is blocked, open the demo in a new tab.";
+    : `If embedding is blocked, open the ${demoKind} in a new tab.`;
 
   if (isVideo) {
     demoFrame.src = "about:blank";
@@ -74,7 +78,7 @@ function openDemo(project, type) {
     demoVideo.load();
     demoFrame.src = project.embed || project.demo;
     demoExternal.href = project.demo;
-    demoExternal.textContent = "Open demo ↗";
+    demoExternal.textContent = `Open ${demoKind} ↗`;
   }
 
   demoDialog.showModal();
@@ -94,9 +98,9 @@ projects.forEach((project) => {
     const button = el("button", {
       className: "demo-button",
       type: "button",
-      textContent: "View demo",
+      textContent: `View ${project.demoKind || "demo"}`,
     });
-    button.setAttribute("aria-label", `View ${project.title} demo`);
+    button.setAttribute("aria-label", `View ${project.title} ${project.demoKind || "demo"}`);
     button.addEventListener("click", () => openDemo(project, project.demo ? "embed" : "video"));
     links.push(button);
   }
@@ -147,6 +151,7 @@ demoDialog.addEventListener("close", () => {
   demoVideo.load();
   demoVideo.hidden = true;
   demoFrameWrap.classList.remove("video-mode");
+  demoFrameWrap.classList.remove("notebook-mode");
   demoExternal.href = "#";
   demoExternal.textContent = "Open demo ↗";
   demoNote.textContent = "If embedding is blocked, open the demo in a new tab.";
