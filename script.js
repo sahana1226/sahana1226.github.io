@@ -19,8 +19,9 @@ const projects = [
     title: "Breast Mass Classification Machine Learning Model",
     category: "research",
     role: "Solo project",
-    summary: "Built a neural network with dense layers that classified breast masses as benign or malignant with ~95% accuracy.",
-    stack: ["Python", "TensorFlow", "Keras", "Neural Networks"],
+    summary: "Built a neural network with dense layers that classified breast masses as benign or malignant with ",
+    summaryEmphasis: "~95% accuracy.",
+    stack: ["Python", "TensorFlow", "Keras", "Neural Networks", "Anaconda", "Jupyter Notebook", "Machine Learning", "Data Science"],
     demo: "https://github.com/sahana1226/breast-mass-classifier/blob/main/project4RamamurthyS.ipynb",
     embed: "https://notebooks.githubusercontent.com/view/ipynb?browser=electron&bypass_fastly=true&color_mode=auto&commit=49a214cb91a548c943eb347699d7fd2afdb04122&device=unknown_device&docs_host=https%3A%2F%2Fdocs.github.com&enc_url=68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f736168616e61313232362f6272656173742d6d6173732d636c61737369666965722f343961323134636239316135343863393433656233343736393964376664326166646230343132322f70726f6a6563743452616d616d7572746879532e6970796e62&logged_in=false&nwo=sahana1226%2Fbreast-mass-classifier&path=project4RamamurthyS.ipynb&platform=windows&repository_id=1479951887&repository_type=Repository&version=43#438624e4-b52c-4659-b237-df1cacb9a103",
     demoKind: "notebook",
@@ -42,7 +43,7 @@ const projects = [
     category: "research",
     role: "Research Scholar",
     date: "2022 – 2023",
-    stack: ["Clinical data", "Biological aging", "NIH Sister Study"],
+    stack: ["Clinical data", "Biological aging", "NIH Sister Study", "Epidemiology", "Statistical analysis", "R", "Data visualization", "Biostatistics"],
     summary: "Researched the association between iron and biological aging by analyzing clinical data from the NIH Sister Study. The work was published as a peer-reviewed manuscript in Nutrients - Geriatrics Nutrition. I also served as an NSCP Program Ambassador, advocating for and recruiting student researchers.",
     resources: [
       { label: "View manuscript", href: "project-files/nscp-manuscript.pdf" },
@@ -167,7 +168,12 @@ projects.forEach((project) => {
         { className: "project-highlights" },
         project.highlights.map((highlight) => el("li", { textContent: highlight }))
       )
-    : el("p", { textContent: project.summary });
+    : el("p", {}, [
+        document.createTextNode(project.summary),
+        ...(project.summaryEmphasis
+          ? [el("strong", { textContent: project.summaryEmphasis })]
+          : []),
+      ]);
   targetList.append(
     el("article", { className: "project" }, [
       el("h3", { textContent: project.title }),

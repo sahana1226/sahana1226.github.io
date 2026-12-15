@@ -62,12 +62,13 @@ main,
 }
 
 .hero {
-  min-height: 340px;
+  min-height: 280px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding-block: 4rem;
+  gap: 1.5rem;
+  padding-block: 3.5rem;
 }
 
 .eyebrow {
@@ -81,7 +82,7 @@ main,
 .hero h1 {
   max-width: 800px;
   margin: 0;
-  font: 800 clamp(2.7rem, 8vw, 5.7rem)/1.04 var(--mono);
+  font: 800 clamp(2.25rem, 5vw, 4rem)/1.04 var(--mono);
   letter-spacing: -.07em;
 }
 
@@ -102,6 +103,11 @@ main,
   scroll-margin-top: 1rem;
 }
 
+.hero + .about-section {
+  padding-top: 0;
+  border-top: 0;
+}
+
 .section-heading h2 {
   margin: 0;
   font: 800 clamp(1.7rem, 4vw, 2.4rem)/1.15 var(--mono);
@@ -115,6 +121,35 @@ main,
   letter-spacing: .08em;
   text-transform: uppercase;
 }
+
+.education-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.education-item {
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+}
+
+.education-item h3 {
+  margin: 0 0 .6rem;
+  color: var(--muted);
+}
+
+.education-item p { margin: 0; }
+.education-degree { font-weight: 700; }
+.education-item .education-school { margin-top: .35rem; color: var(--muted); }
+.education-minors { margin: 0; padding: 0; list-style: none; }
+.education-minors li { position: relative; padding-left: 1.75rem; }
+.education-minors li::before { position: absolute; left: 0; }
+.education-minors li:first-child::before { content: "🧬"; }
+.education-minors li:nth-child(2)::before { content: "🔬"; }
+.education-minors li + li { margin-top: .35rem; }
 
 .chips,
 .tags,
@@ -313,8 +348,10 @@ a.demo-button { text-decoration: none; }
 @media (max-width: 650px) {
   .site-header { align-items: flex-start; flex-direction: column; }
   .site-header nav { gap: .35rem 1rem; }
-  .hero { min-height: 280px; }
+  .hero { min-height: 200px; padding-block: 3rem; }
   .content-section { grid-template-columns: 1fr; gap: 1rem; padding: 2.25rem 0; }
+  .hero + .about-section { padding-top: 0; }
+  .education-details { grid-template-columns: 1fr; }
   .site-footer { flex-wrap: wrap; }
   .demo-frame-wrap.notebook-mode { width: calc(100vw - 2rem); height: min(70vh, 650px); }
 }
