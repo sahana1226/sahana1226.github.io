@@ -3,8 +3,8 @@ const projects = [
   {
     title: "Medingo: AI-powered Diagnostic Reasoning Game for Medical Students",
     role: "Developer · Usability Testing Lead · Clinical-Tech Liaison · Team of 5",
-    summary: "Say what your part was. Reviewers want to know what you personally did and decided.",
-    stack: ["React", "API", "LLM", "Node.js", "MongoDB"],
+    summary: "Developed a daily diagnostic reasoning game that uses LLM-generated medical cases. Worked on LLM selection, prompt engineering, data validation, development, and debugging. Led usability testing with our intended users and integrated feedback into the app. Served as a clinical-tech liaison between our physician sponsor and developers.",
+    stack: ["React", "API", "LLM", "Node.js", "MongoDB", "Prompt Engineering", "Agile", "GitHub"],
     video: "videos/FinalHandoffDemo.mp4",
     date: "2025",
   },
@@ -12,8 +12,8 @@ const projects = [
     title: "Wolf Café Web App",
     role: "Developer · API Integrator · Project Manager · Team of 6",
     date: "2024",
-    summary: "Built a full-stack online cafe website with role-based access for admins, managers, staff, and customers. Designed the database schema and connected the frontend and backend through API endpoints, working in an Agile team with GitHub for version control.",
-    stack: ["Java", "JavaScript", "REST APIs", "SQL", "Full-stack", "Role-Based Access", "Object-Oriented Design", "Agile"],
+    summary: "Built a full-stack online cafe website with role-based access for admins, managers, staff, and customers. Designed the database schema and connected the frontend and backend through API endpoints",
+    stack: ["Java", "JavaScript", "REST APIs", "SQL", "Full-stack", "Version Control", "Object-Oriented Design", "Agile", "GitHub"],
   },
   {
     title: "Breast Mass Classification Machine Learning Model",
@@ -32,8 +32,8 @@ const projects = [
     category: "research",
     role: "Research Assistant",
     date: "2023 – 2024",
-    stack: ["RNA-seq", "Alternative Splicing", "Gene Ontology", "VAST-TOOLS", "R", "Command-Line","HPC", "Bioinformatics", "Computational Biology", "Technical Writing", "Neuroscience"],
-    summary: "Analyzed gene expression in peripheral neurons to identify targets for pain treatment. Applied for and set up HPC access to process ~2 TB of RNA-seq data, troubleshooting the analysis pipelines. I learned the VAST-TOOLS software for analysis, taught it to non-technical team members, and wrote technical documentation for the lab's reference.",
+    stack: ["Alternative Splicing", "Gene Ontology", "VAST-TOOLS", "R", "Command-Line","HPC", "Technical Writing"],
+    summary: "Analyzed gene expression in peripheral neurons to identify targets for pain treatment. Set up HPC access to process ~2 TB of RNA-seq data, troubleshooting the analysis pipelines. Learned VAST-TOOLS software, taught it to non-technical lab members, and wrote technical documentation for reference.",
     resources: [
       { label: "View poster", href: "project-files/lopez-soto-lab-poster.pdf" },
     ],
@@ -43,8 +43,8 @@ const projects = [
     category: "research",
     role: "Research Scholar",
     date: "2022 – 2023",
-    stack: ["Clinical data", "Biological aging", "NIH Sister Study", "Epidemiology", "Statistical analysis", "R", "Data visualization", "Biostatistics"],
-    summary: "Researched the association between iron and biological aging by analyzing clinical data from the NIH Sister Study. The work was published as a peer-reviewed manuscript in Nutrients - Geriatrics Nutrition. I also served as an NSCP Program Ambassador, advocating for and recruiting student researchers.",
+    stack: ["Epidemiology", "Statistical analysis", "R", "Data visualization", "Biostatistics"],
+    summary: "Researched the association between iron and biological aging by analyzing clinical data from the NIH Sister Study. Published as a peer-reviewed manuscript in Nutrients - Geriatrics Nutrition. Also served as a program ambassador, advocating for and recruiting student researchers.",
     resources: [
       { label: "View manuscript", href: "project-files/nscp-manuscript.pdf" },
       { label: "View presentation", href: "project-files/nscp-presentation.pdf" },
@@ -53,7 +53,7 @@ const projects = [
   {
     title: "My Singing Bowl",
     role: "Solo Project · \u{1F3C6} Best in Innovation Award - DiamondHacks2023",
-    summary: "Designed and built a meditation app that turns playing a singing bowl into a simple, game-like experience. Users pick a bowl, tap it, and trace circles to mimic a mallet, with a guide character to help along the way. I created the graphics and edited the audio to produce the different bowl sounds.",
+    summary: "Designed and built a meditation app that gamifies playing a singing bowl. Users tap a bowl and trace circles to mimic a mallet. Created the graphics and edited the audio to produce the different bowl sounds.",
     stack: ["JavaScript", "UI/UX Design", "Mobile App", "Audio Design", "Accessibility", "Canva"],
     demo: "https://studio.code.org/projects/applab/FjWdCXvcYnwv4-vq9e_sedptQWUf54vLZ-ybvfM0txA",
     embed: "https://studio.code.org/projects/applab/FjWdCXvcYnwv4-vq9e_sedptQWUf54vLZ-ybvfM0txA/embed",
